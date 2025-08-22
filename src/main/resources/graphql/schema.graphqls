@@ -1,0 +1,38 @@
+
+type Query {
+  bookById(id: ID!): Book
+  studentById(id: ID!): Student
+  courseById(id: ID!): Course
+}
+
+type Student {
+    id: ID!
+    name: String!
+    addresses: [Address!]!
+    courses: [Course!]!
+}
+
+type Address {
+    id: ID!
+    city: String
+    student: Student!
+}
+
+type Course {
+    id: ID!
+    name: String!
+    students: [Student!]!
+}
+
+type Book {
+  id: ID!
+  name: String!
+  pageCount: Int
+  author: Author
+}
+
+type Author {
+  id: ID!
+  firstName: String!
+  lastName: String!
+}
